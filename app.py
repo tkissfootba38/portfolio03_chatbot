@@ -27,9 +27,10 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
-user_question = st.chat_input("質問を入力してください")
+user_question = st.text_input("質問を入力してください")
+submit = st.button("質問する")
 
-if user_question:
+if submit and user_question:
     st.session_state.messages.append({"role": "user", "content": user_question})
 
     with st.chat_message("user"):
